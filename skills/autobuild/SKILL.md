@@ -116,6 +116,7 @@ If the user can't complete step 1, push everything except workflow files, put th
 Use the `schedule` skill (RemoteTrigger) to create a cloud scheduled task for this repository:
 - runs **every hour**; prompt = the full contents of `run-prompt.md` with the repo name filled in,
   plus `cloud-notes.md` from this skill folder appended (also filled in);
+- model: `claude-opus-5-5` (the most capable model) unless the user asks for another;
 - send `clear_mcp_connections: true` so the build gets none of the user's connectors (mail, drive...);
 - tools: Bash, Read, Write, Edit, Glob, Grep, Agent, WebFetch, WebSearch, TodoWrite;
 - secrets live in the cloud environment's settings, never in the prompt.

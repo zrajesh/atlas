@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.2 (2026-12-20)
+
+- Scheduled builds use Opus 5.5 by default
+
 ## 0.2.1 (2026-12-20)
 
 - Cloud runs install gitleaks 8.19 or newer
