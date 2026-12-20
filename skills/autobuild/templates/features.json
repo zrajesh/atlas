@@ -1,0 +1,22 @@
+{
+  "rules": "Builder may change only attempts, blocked, blocked_reason and notes. Only the independent evaluator's PASS sets passes and evidence. Never edit, delete, merge or reword features or acceptance criteria.",
+  "features": [
+    {
+      "id": "0.1",
+      "phase": 0,
+      "title": "Project skeleton",
+      "description": "What this feature is, in one or two sentences.",
+      "risk": "low | medium | high | critical",
+      "depends_on": [],
+      "acceptance": [
+        "A concrete, checkable behaviour a tester can verify in the running app or API"
+      ],
+      "passes": false,
+      "evidence": "",
+      "attempts": 0,
+      "blocked": false,
+      "blocked_reason": "",
+      "notes": ""
+    }
+  ]
+}
