@@ -10,7 +10,7 @@ no secrets in git, output or logs; the builder never approves its own work.
 3. If `Lock:` is set and less than 2 hours old, another run is working: stop. Otherwise set `Lock:` to
    now (UTC), commit "Update build progress", push.
 4. Run `scripts/install-hooks.sh` so hooks and the owner identity are active in this clone. If
-   `gitleaks` isn't installed, install it (official release binary) before any push.
+   `gitleaks` isn't installed, install gitleaks 8.19 or newer (official release binary, e.g. v8.24.3; older versions lack the `git` subcommand the hook uses) before any push.
 5. Load the standards. Frontend work follows **frontend-axiom**, backend work follows **backend-axiom**.
    Use the plugin skills if they are available. Otherwise clone (shallow, read-only) into a temp folder
    https://github.com/zrajesh/frontend-axiom and https://github.com/zrajesh/backend-axiom, and read

@@ -4,6 +4,7 @@
 
 - Access preflight before setup: GitHub CLI workflow scope (device-code walkthrough), Claude GitHub App
   install link, gitleaks, Extra usage
+- Cloud runs install gitleaks 8.19+ (older releases lack the scan command the hook uses)
 - Schedule created without the user's connectors; first run triggered and verified by a real push to
   `main` before the user is told they can leave
 - Cloud notes appended to every run: push straight to `main`, refuse re-authoring hooks, workflow
