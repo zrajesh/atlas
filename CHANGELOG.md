@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1 (2026-12-20)
+
+- Cloud runs install gitleaks 8.19 or newer
+
 ## 0.2.0 (2026-12-20)
 
 - Access preflight before setup: GitHub CLI workflow scope (device-code walkthrough), Claude GitHub App
