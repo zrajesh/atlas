@@ -122,6 +122,21 @@ Atlas sets everything up, starts the schedule and does the first run immediately
 - `gitleaks` on your machine for local pushes (cloud runs install it themselves)
 - **Extra usage turned off** at claude.ai/settings/usage, so runs stop at your limit instead of billing
 
+## First-time access setup
+
+Atlas checks these before it starts and gives you the exact link for anything missing:
+
+1. **GitHub CLI `workflow` permission** so CI files can be pushed. Run
+   `gh auth refresh -h github.com -s workflow`, then paste the 8-character code it prints
+   (also copied to your clipboard) at https://github.com/login/device.
+2. **Claude GitHub App on the repository** with Contents and Workflows set to read and write, so
+   cloud runs can push: https://github.com/apps/claude/installations/select_target
+3. **gitleaks** installed locally.
+4. **Extra usage off** at claude.ai/settings/usage.
+
+Atlas then triggers the first cloud run and only tells you to close your laptop once it has seen that
+run push a commit to `main` under your name.
+
 ## What Atlas adds to your repository
 
 ```

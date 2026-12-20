@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.2.0 (2026-12-20)
+
+- Access preflight before setup: GitHub CLI workflow scope (device-code walkthrough), Claude GitHub App
+  install link, gitleaks, Extra usage
+- Schedule created without the user's connectors; first run triggered and verified by a real push to
+  `main` before the user is told they can leave
+- Cloud notes appended to every run: push straight to `main`, refuse re-authoring hooks, workflow
+  permission fallback via `docs/engineering/ci/`
+- `DONE` and `WAITING` make runs exit at once (cloud runs can't delete their own schedule);
+  `/atlas:autobuild stop` disables it
+
 ## 0.1.0 (2026-12-20)
 
 First release.

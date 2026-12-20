@@ -6,7 +6,7 @@ no secrets in git, output or logs; the builder never approves its own work.
 1. Pull `main`. Read `features.json`, `PROGRESS.md`, `CONTRIBUTING.md`,
    `docs/engineering/coding-standards.md`, `docs/engineering/evaluator.md`, the recent git log, and
    the docs the next feature needs.
-2. If `Status:` is `DONE` or `WAITING`, delete this scheduled task (schedule skill) and stop.
+2. If `Status:` is `DONE` or `WAITING`, stop immediately and do nothing else.
 3. If `Lock:` is set and less than 2 hours old, another run is working: stop. Otherwise set `Lock:` to
    now (UTC), commit "Update build progress", push.
 4. Run `scripts/install-hooks.sh` so hooks and the owner identity are active in this clone. If
@@ -80,10 +80,10 @@ When every feature in a phase passes:
   `Lock:`.
 - **Circuit breaker:** if no feature reached `passes: true` this run, increment `No-progress runs:`,
   otherwise reset it to 0. When it reaches **3**, set Status `WAITING`, write the likely cause and
-  what the owner should do under Blockers, and delete this scheduled task.
-- Status `WAITING` also applies when only blocked features remain (delete the schedule).
+  what the owner should do under Blockers,.
+- Status `WAITING` also applies when only blocked features remain.
 - Status `DONE` only when every feature passes, the final end-to-end walkthrough of the whole
-  product passes, the final audits are clean, and CI is green. Then delete this scheduled task.
+  product passes, the final audits are clean, and CI is green.
 - Commit "Update build progress" and push.
 
 If the usage limit stops this run midway, that's fine: the next run resumes from `features.json`.
