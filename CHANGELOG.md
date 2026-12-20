@@ -1,0 +1,17 @@
+# Changelog
+
+## 0.1.0 (2026-12-20)
+
+First release.
+
+- `/atlas:autobuild`: set up a repository from its PRD and start an hourly cloud build immediately
+- `features.json` as a locked source of truth; only the evaluator marks features passing
+- `init.sh` and smoke test at the start of every run
+- Acceptance tests written and confirmed failing before feature code
+- Independent evaluator that uses the running app (desktop, mobile, every UI state, accessibility, API authorization)
+- Green GitHub CI required for a feature to pass
+- End-of-phase audits, mutation testing on critical modules, preview walkthrough, phase tags
+- Circuit breaker after three runs without progress; `WAITING` / `DONE` notifications
+- Usage-limit pause and resume through the schedule
+- Owner identity resolved per user; authorship and secret-scan hooks
+- frontend-axiom and backend-axiom as default standards, configurable per project
