@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.0 (2026-12-20)
+
+- Atlas asks which model to build with on every setup (Opus, Sonnet, Haiku, with trade-offs) and never
+  assumes one; the choice is recorded in `PROGRESS.md`
+
 ## 0.2.2 (2026-12-20)
 
 - Scheduled builds use Opus 5.5 by default

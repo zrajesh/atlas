@@ -10,8 +10,8 @@ Sets up the current repository for an unattended build and starts it immediately
 **setup** and the **first run** in this session. Later runs happen in hourly cloud scheduled runs,
 each following `run-prompt.md` in this skill folder.
 
-Arguments: `/atlas:autobuild` sets up the repo **and starts building immediately**, with no confirmation
-step; the build runs until the project is `DONE`. If the repo is already set up (for example after a
+Arguments: `/atlas:autobuild` asks which model to use, then sets up the repo **and starts building
+immediately**, with no other confirmation step; the build runs until the project is `DONE`. If the repo is already set up (for example after a
 `WAITING` stop), it resets the circuit breaker and makes sure the schedule is running.
 `/atlas:autobuild status` reports progress. `/atlas:autobuild stop` deletes the schedule.
 
@@ -45,6 +45,22 @@ attribution kept, skip the attribution rules in the hooks and in rule 1; everyth
 
 **Standards:** the defaults are frontend-axiom and backend-axiom (rule 3). If the project's
 `CONTRIBUTING.md` or the user names other standards, use those instead.
+
+## Choose the model (ask every time, before anything else)
+
+Ask the user which model the scheduled build runs on, with AskUserQuestion. Never assume one, never
+reuse a previous project's choice, and never default silently. This is the one question Atlas asks
+before it starts. Offer the current models with their trade-offs, for example:
+
+| Model | Trade-off |
+|---|---|
+| Opus 5.5 (`claude-opus-5-5`) | Highest quality on hard work (auth, security, complex pipelines); uses the usage limit fastest |
+| Sonnet 5.5 (`claude-sonnet-5-5`) | Strong quality at lower usage, so more runs per week |
+| Haiku 5.5 (`claude-haiku-5-5`) | Fastest and lightest; only for small or simple projects |
+
+Check which models are current before asking (the list above may be out of date). Record the choice
+in `PROGRESS.md` (`Model:` line) and use it for the schedule. If the user later asks to change it,
+update the schedule and the `Model:` line.
 
 ## Access preflight (do this first, before writing any file)
 
@@ -116,7 +132,7 @@ If the user can't complete step 1, push everything except workflow files, put th
 Use the `schedule` skill (RemoteTrigger) to create a cloud scheduled task for this repository:
 - runs **every hour**; prompt = the full contents of `run-prompt.md` with the repo name filled in,
   plus `cloud-notes.md` from this skill folder appended (also filled in);
-- model: `claude-opus-5-5` (the most capable model) unless the user asks for another;
+- model: the one the user chose in "Choose the model" below. Never pick one yourself;
 - send `clear_mcp_connections: true` so the build gets none of the user's connectors (mail, drive...);
 - tools: Bash, Read, Write, Edit, Glob, Grep, Agent, WebFetch, WebSearch, TodoWrite;
 - secrets live in the cloud environment's settings, never in the prompt.

@@ -2,7 +2,7 @@
   "name": "atlas",
   "displayName": "Atlas",
   "description": "Atlas is an agent harness for Claude Code that builds a whole product from its PRD, unattended: an hourly cloud schedule that pauses at usage limits and resumes after reset, an independent evaluator that tests every feature in the running app, every UI state tested, a locked feature list, and engineering standards enforced from start to finish.",
-  "version": "0.2.2",
+  "version": "0.3.0",
   "author": { "name": "Rajesh Bhattarai", "url": "https://github.com/zrajesh" },
   "homepage": "https://github.com/zrajesh/atlas",
   "repository": "https://github.com/zrajesh/atlas",

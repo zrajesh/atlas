@@ -4,6 +4,7 @@ Status: IN PROGRESS
 Lock:
 Last run:
 No-progress runs: 0
+Model:
 
 Status values: `IN PROGRESS`, `WAITING` (stuck or only blocked items remain; needs the owner),
 `DONE` (everything verified). A change to `WAITING` or `DONE` on `main` opens a notice issue.

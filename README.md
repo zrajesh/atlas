@@ -106,7 +106,9 @@ Then, in a repository that has a PRD:
 /atlas:autobuild
 ```
 
-Atlas sets everything up, starts the schedule and does the first run immediately.
+Atlas first asks which model the build should run on (for example Opus 5.5 for the highest quality,
+Sonnet 5.5 for more runs per week). It never picks one for you. Then it sets everything up, starts
+the schedule and does the first run immediately.
 
 | Command | What it does |
 |---|---|
